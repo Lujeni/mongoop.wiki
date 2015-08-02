@@ -1,13 +1,14 @@
 ### Common
 - same file to configure your triggers: ``/path/to/setting.py``
 - all trigger need an ``threshold`` directive to be enabled.
+- You can easily combine multiple (same) triggers with differents threshold.
 
 ### Killer
 - Send a signal to mongodb to terminates an operation.
 ```python
-    triggers = {
-        'killer': {'threshold': 120}
-    }
+triggers = {
+    'killer': {'threshold': 120}
+}
 ```
 
 ### MongoDB
@@ -18,17 +19,36 @@
     + collection
 
 ```python
-    triggers = {
-        'mongodb': {
-            'threshold': 60,
-            'database': 'mongoop',
-            'collection': 'history'
-        }
-   }
+triggers = {
+    'mongodb': {
+        'threshold': 60,
+        'database': 'mongoop',
+        'collection': 'history'
+    }
+}
 ```
 
 ### Email
-
+- Send a simple email.
+```python
+triggers = {
+    'email': {
+        'threshold': 60,
+        'subject': 'Mongoop report',
+        'from': 'mongoop@localhost',
+        'to': 'root',
+        'smtp_host': 'localhost',
+    },
+    'email': {
+        'threshold': 60,
+        'subject': 'Mongoop report',
+        'from': 'mongoop@localhost',
+        'to': 'sysadmin',
+        'smtp_host': 'smtp.gmail.com:587',
+        'gmail': {'user': 'foo', 'password': 'bar'}
+    }
+}
+```
 ### NSCA
 
 ### Sentry
