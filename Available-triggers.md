@@ -14,9 +14,9 @@ triggers = {
 ### MongoDB
 - Insert the slow operation in another database through bulk insert.
 - Index is created on the ``opid`` field.
-- parameters:
-    + database
-    + collection
+- optionals parameters:
+    + ``database`` (**default**: mongoop)
+    + ``collection`` (**default**: history)
 
 ```python
 triggers = {
@@ -30,6 +30,9 @@ triggers = {
 
 ### Email
 - Send a simple email.
+- optionals parameters:
+    + gmail (default: {})
+
 ```python
 triggers = {
     'email': {
