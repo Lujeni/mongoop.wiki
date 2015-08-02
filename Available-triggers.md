@@ -31,7 +31,7 @@ triggers = {
 ### Email
 - Send a simple email.
 - optionals parameters:
-    + gmail (default: {})
+    + ``gmail`` (**default**: {})
 
 ```python
 triggers = {
@@ -54,4 +54,26 @@ triggers = {
 ```
 ### NSCA
 
+```python
+triggers = {
+    'nsca': {
+        'threshold': 60,
+        'monitoring_server': 'nagios.foo.com',
+        'service': 'mongoop',
+        'status': 'critical',
+    }
+}
+```
+
 ### Sentry
+
+```python
+triggers = {
+    'sentry': {
+        'threshold': 80,
+        'dsn': 'https://898weqe899qweqeq8:wqeqw8888@app.getsentry.com/76885',
+        'message': 'mongoop slow operation :: {opid}',
+        'level': 'info',
+    }
+}
+```
