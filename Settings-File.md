@@ -1,3 +1,7 @@
+### Settings
+- You can find the default settings in the [mongoop](https://github.com/Lujeni/mongoop/tree/master/mongoop ) folder of the repository, look at the ``default_settings.py`` file.
+- Mongoop CLI support the ``YAML`` format and ``PYTHON`` format.
+
 ### settings.py
 ```python
 # -*- coding: utf-8 -*-
