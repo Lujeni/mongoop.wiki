@@ -79,18 +79,18 @@ triggers:
     collection: history
 
   nsca:
-    treshold: 5
+    threshold: 5
     monitoring_server: nagios.foo.com
     service: mongoop
 
   nsca:
-    treshold: 60
+    threshold: 60
     monitoring_server: nagios.foo.com
     service: mongoop
     status: critical
 
   email:
-    treshold: 60
+    threshold: 60
     subject: 'Mongoop report'
     from: 'mongoop@localhost'
     to: 'root'
@@ -103,5 +103,5 @@ triggers:
     level: info
 
   killer:
-    treshold: 120
+    threshold: 120
 ```
