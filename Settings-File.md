@@ -15,6 +15,8 @@ mongodb_options = None
 
 frequency = 10
 
+threshold_timeout = 60
+
 triggers = {
     'mongodb': {
         'threshold': 5,
@@ -71,6 +73,8 @@ mongodb_credentials:
 mongodb_options:
 
 frequency: 10
+
+threshold_timeout: 60
 
 triggers:
   mongodb:
