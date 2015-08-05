@@ -53,7 +53,10 @@ triggers = {
 }
 ```
 ### NSCA
-
+- Trigger to allow nagios service check results to be submitted via NSCA.
+- optionals parameters:
+    + ``status`` (**default**: warning)
+    + ``host`` (**default**: current hostname)
 ```python
 triggers = {
     'nsca': {
@@ -61,11 +64,16 @@ triggers = {
         'monitoring_server': 'nagios.foo.com',
         'service': 'mongoop',
         'status': 'critical',
+        'host': 'srv1',
     }
 }
 ```
 
 ### Sentry
+- Trigger to allow message to be submitted via Sentry.
+- You can customize the message with the field name of a slow operation.
+- optionals parameters:
+    + ``level`` (**default**: info)
 
 ```python
 triggers = {
