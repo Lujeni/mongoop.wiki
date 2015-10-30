@@ -10,6 +10,24 @@ triggers = {
     'killer': {'threshold': 120}
 }
 ```
+### Webhook
+- Send a simple HTTP request.
+- parameters:
+    + ``url``: The target URL.
+    + ``method``: The HTTP method.
+
+- optionals parameters:
+    + ``params``: Passing Parameters In URLs (**default**: {})
+    + ``requests_params``: Kwargs of the `requests` module. (**default**: {})
+```python
+   'webhook': {
+        'threshold': 240,
+        'method': 'post',
+        'url': 'http://requestb.in/17qzafm1',
+        'params': {'fizz': 'buzz'},
+        'requests_params': {'verify': False},
+    }
+```
 
 ### MongoDB
 - Insert the slow operation in another database through bulk insert.
