@@ -2,33 +2,34 @@
 To see if the `balancer` is enabled in your cluster.
 
 ## Settings
-- parameters:
-    + ``enabled``: balancer state (True/False).
-    + ``triggers``: list of triggers when the balancer state is not good.
-```python
-balancer = {
-    'triggers': {
-        # trigger this webhook when the balancer is enabled.
-        'webhook': {
-            'enabled': True,
-            'method': 'post',
-            'url': 'http://requestb.in/17qzafm1',
-            'params': {'fizz': 'buzz'},
-            'requests_params': {'verify': False},
-        },
-        # trigger this webhook when the balancer is disabled.
-        'webhook_foo': {
-            'enabled': False,
-            'method': 'post',
-            'url': 'http://requestb.in/17qzafm1',
-            'params': {'fizz': 'buzz'},
-            'requests_params': {'verify': False},
-        }
-    }
-}
+- See [here](https://github.com/Lujeni/mongoop/wiki/Available-triggers#common) for the parameters.
+```yaml
+balancer_triggers:
+  balancer_enabled:
+    type: webhook
+    state: True
+    params:
+      method: get
+      url: http://centreon.foo.com
+      http_params:
+        hostname: foo
+        check_name: mongoop.foo.balancer
+        code: 0
+        msg: 'the balancer is enabled'
+
+  balancer_disabled:
+    type: webhook
+    state: False
+    params:
+      method: get
+      url: http://centreon.foo.com
+      http_params:
+        hostname: foo
+        check_name: mongoop.foo.balancer
+        code: 2
+        msg: 'the balancer is disabled'
 ```
 
 ## Triggers availabled
-* `webhook`
-* `email`
+- See [Here](https://github.com/Lujeni/mongoop/wiki/Available-triggers#actions-by-check)
 
