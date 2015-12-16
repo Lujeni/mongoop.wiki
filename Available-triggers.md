@@ -1,15 +1,44 @@
 ### Common
-- same file to configure your triggers: ``/path/to/setting.py``
-- all trigger need an ``threshold`` directive to be enabled.
+- Same file to configure your triggers: ``/path/to/setting.py``
 - You can easily combine multiple (same) triggers with differents threshold.
+
+- Common parameters for slow operation check:
+    + ``type`` (str): the name of type (killer, mongodb, email, webhook...).
+    + ``threshold`` (int): the threshold in second.
+    + ``state`` (bool): True if you want trigger this action when a slow operation is found, False otherwhise.
+    + ``params`` (dict): specific params of the trigger.
+
+- Common parameters for balancer check:
+    + ``type`` (str): the trigger type (killer, mongodb, email, webhook...).
+    + ``state`` (bool): True if you want trigger this action when a the balancer is enabled, False otherwhise (balancer disabled).
+    + ``params`` (dict): specific params of the trigger.
+
+### Actions by check
+`op nok`: find slow operation.
+
+`op ok`: 0 slow operation.
+
+`balancer nok`: the balancer state is different from the state settings value.
+
+`balancer ok`: the balancer state is good.
+
+|         | op nok | op ok | balancer nok | balancer ok |
+|---------|--------|-------|--------------|-------------|
+| killer  |    X   |       |              |             |
+| email   |    X   |       |              |             |
+| mongodb |    X   |       |              |             |
+| sentry  |    X   |       |              |             |
+| webhook |    X   |   X   |       X      |      X      |
 
 ### Killer
 - Send a signal to mongodb to terminates an operation.
-```python
-triggers = {
-    'killer': {'threshold': 120}
-}
+```yaml
+op_triggers:
+  foo_killer:
+    type: killer
+     threshold: 120
 ```
+
 ### Webhook
 - Send a simple HTTP request.
 - parameters:
@@ -17,16 +46,33 @@ triggers = {
     + ``method``: The HTTP method.
 
 - optionals parameters:
-    + ``params``: Passing Parameters In URLs (**default**: {})
+    + ``http_params``: Passing Parameters In URLs (**default**: {})
     + ``requests_params``: Kwargs of the `requests` module. (**default**: {})
-```python
-   'webhook': {
-        'threshold': 240,
-        'method': 'post',
-        'url': 'http://requestb.in/17qzafm1',
-        'params': {'fizz': 'buzz'},
-        'requests_params': {'verify': False},
-    }
+
+```yaml
+op_triggers:
+  foo_bar_webhook:
+    type: webhook
+    state: True
+    params:
+      method: get
+      url: http://requestb.in/17qzafm1
+      http_params:
+        fizz: buzz
+      requests_params:
+        verify: False
+
+  foo_bar_webhook:
+    type: webhook
+    state: False # no slow operation found
+    params:
+      method: get
+      url: http://requestb.in/17qzafm1
+      http_params:
+        fizz: buzz
+        foo: bar
+      requests_params:
+        verify: False
 ```
 
 ### MongoDB
@@ -36,14 +82,15 @@ triggers = {
     + ``database`` (**default**: mongoop)
     + ``collection`` (**default**: history)
 
-```python
-triggers = {
-    'mongodb': {
-        'threshold': 60,
-        'database': 'mongoop',
-        'collection': 'history'
-    }
-}
+```yaml
+op_triggers:
+  trigger_mongodb_1:
+     type: mongodb
+     threshold: 5
+     state: True
+     params:
+       database: mongoop
+       collection: history
 ```
 
 ### Email
@@ -51,55 +98,36 @@ triggers = {
 - optionals parameters:
     + ``gmail`` (**default**: {})
 
-```python
-triggers = {
-    'email': {
-        'threshold': 60,
-        'subject': 'Mongoop report',
-        'from': 'mongoop@localhost',
-        'to': 'root',
-        'smtp_host': 'localhost',
-    },
-    'email': {
-        'threshold': 60,
-        'subject': 'Mongoop report',
-        'from': 'mongoop@localhost',
-        'to': 'sysadmin',
-        'smtp_host': 'smtp.gmail.com:587',
-        'gmail': {'user': 'foo', 'password': 'bar'}
-    }
-}
-```
-### NSCA
-- Trigger to allow nagios service check results to be submitted via NSCA.
-- optionals parameters:
-    + ``status`` (**default**: warning)
-    + ``host`` (**default**: current hostname)
-```python
-triggers = {
-    'nsca': {
-        'threshold': 60,
-        'monitoring_server': 'nagios.foo.com',
-        'service': 'mongoop',
-        'status': 'critical',
-        'host': 'srv1',
-    }
-}
+```yaml
+op_triggers:
+   trigger_email_foo:
+     type: email
+     threshold: 60
+     state: True
+     params:
+       subject: 'Mongoop report'
+       from: 'mongoop@localhost'
+       to: 'root'
+       smtp_host: 'localhost' 
 ```
 
 ### Sentry
 - Trigger to allow message to be submitted via Sentry.
 - You can customize the message with the field name of a slow operation.
+- parameters:
+    + ``dsn: The sentry addr.
+    + ``message``: The culprit message.
 - optionals parameters:
     + ``level`` (**default**: info)
 
-```python
-triggers = {
-    'sentry': {
-        'threshold': 80,
-        'dsn': 'https://898weqe899qweqeq8:wqeqw8888@app.getsentry.com/76885',
-        'message': 'mongoop slow operation :: {opid}',
-        'level': 'info',
-    }
-}
+```yaml
+op_triggers:
+   foo_bar_sentry:
+     type: sentry
+     threshold: 80
+     state: True
+     params:
+       dsn: 'https://898weqe899qweqeq8:wqeqw8888@app.getsentry.com/76885'
+       message: 'mongoop slow operation :: {opid}'
+       level: info
 ```
