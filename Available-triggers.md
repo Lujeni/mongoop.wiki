@@ -29,6 +29,7 @@
 | mongodb |    X   |       |              |             |
 | sentry  |    X   |       |              |             |
 | webhook |    X   |   X   |       X      |      X      |
+| graphite|    X   |       |              |             |
 
 ### Killer
 - Send a signal to mongodb to terminates an operation.
@@ -130,4 +131,25 @@ op_triggers:
        dsn: 'https://898weqe899qweqeq8:wqeqw8888@app.getsentry.com/76885'
        message: 'mongoop slow operation :: {opid}'
        level: info
+```
+
+### Graphite
+- Trigger to send metrics throught Graphite/Carbon.
+- parameters:
+    + ``metric_per_ns``: Add metric per mongodb namespace.
+- optionals parameters:
+    + ``graphitesend_params``: Kwargs of the `graphitesend` module. (**default**: {})
+
+```yaml
+op_triggers:
+   foo_bar_graphite:
+     type: graphite
+     threshold: 60
+     state: True
+     params:
+       metric_per_ns: True
+       graphitesend_params:
+         graphite_server: localhost
+         prefix: mongoop
+         system_name: cluster_mongodb_1
 ```
