@@ -25,7 +25,7 @@
 |         | op nok | op ok | balancer nok | balancer ok |
 |---------|--------|-------|--------------|-------------|
 | killer  |    X   |       |              |             |
-| email   |    X   |       |              |             |
+| email   |    X   |   X   |              |             |
 | mongodb |    X   |       |              |             |
 | sentry  |    X   |       |              |             |
 | webhook |    X   |   X   |       X      |      X      |
@@ -97,7 +97,8 @@ op_triggers:
 ### Email
 - Send a simple email.
 - optionals parameters:
-    + ``gmail`` (**default**: {})
+    + ``tls`` (**default**: False)
+    + ``auth`` (**default**: False)
 
 ```yaml
 op_triggers:
@@ -109,7 +110,11 @@ op_triggers:
        subject: 'Mongoop report'
        from: 'mongoop@localhost'
        to: 'root'
-       smtp_host: 'localhost' 
+       smtp_host: 'localhost'
+       tls: False
+       auth:
+         user: coconut
+         password: 1234
 ```
 
 ### Sentry
