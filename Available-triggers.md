@@ -25,7 +25,7 @@
 |         | op nok | op ok | balancer nok | balancer ok |
 |---------|--------|-------|--------------|-------------|
 | killer  |    X   |       |              |             |
-| email   |    X   |   X   |              |             |
+| email   |    X   |       |       X      |             |
 | mongodb |    X   |       |              |             |
 | sentry  |    X   |       |              |             |
 | webhook |    X   |   X   |       X      |      X      |
