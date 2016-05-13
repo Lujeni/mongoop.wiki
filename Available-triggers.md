@@ -30,6 +30,7 @@
 | sentry  |    X   |       |              |             |
 | webhook |    X   |   X   |       X      |      X      |
 | graphite|    X   |       |              |             |
+| mattermost|    X   |   X    |     X         |      X       |
 
 ### Killer
 - Send a signal to mongodb to terminates an operation.
@@ -157,4 +158,49 @@ op_triggers:
          graphite_server: localhost
          prefix: mongoop
          system_name: cluster_mongodb_1
+```
+
+### Sentry
+- Trigger to allow message to be submitted via Sentry.
+- You can customize the message with the field name of a slow operation.
+- parameters:
+    + ``dsn: The sentry addr.
+    + ``message``: The culprit message.
+- optionals parameters:
+    + ``level`` (**default**: info)
+
+```yaml
+op_triggers:
+   foo_bar_sentry:
+     type: sentry
+     threshold: 80
+     state: True
+     params:
+       dsn: 'https://898weqe899qweqeq8:wqeqw8888@app.getsentry.com/76885'
+       message: 'mongoop slow operation :: {opid}'
+       level: info
+```
+
+### Mattermost
+- Trigger to send a notification to a mattermost channel.
+- parameters:
+    + ``url``: The url of the mattermost server.
+    + ``api_key``: The key of the mattermost incomig hook.
+    + ``channel``: The mattermost channel.
+- optionals parameters:
+    + ``username``: The display name. (**default**: Mongoop)
+    + ``icon_url``: The display icon. (**default**: https://plugins.qgis.org/static/cache/c8/13/c813bff978535a743f63161bc3a7f937.png)
+)
+```yaml
+op_triggers:
+   foo_bar_mattermost:
+     type: mattermost
+     threshold: 60
+     state: True
+     params:
+       url: https://mattermost.coconut.com
+       api_key: dkhjyh7701mh6
+       channel: mongoop
+       username: Mongoop
+       icon_url: https://coconut.com/coco.png
 ```
